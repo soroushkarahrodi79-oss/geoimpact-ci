@@ -24,6 +24,9 @@ jobs:
           - runner: windows-latest
             python-version: "3.14"
             identifier: windows-py314
+          - runner: macos-latest
+            python-version: "3.13"
+            identifier: macos-py313
 
     steps:
       - name: Check out repository

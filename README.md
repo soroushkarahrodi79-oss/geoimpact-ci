@@ -2,7 +2,7 @@
 
 **Know the spatial blast radius before you merge.**
 
-**Current stable release:** [v1.2.0 — reproducible provenance](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/releases/tag/v1.2.0) · Report V5 · MIT
+**Current stable release:** [v1.2.0 — reproducible provenance](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/releases/tag/v1.2.0) · Report V5 · MIT · [DOI 10.5281/zenodo.24748092](https://doi.org/10.5281/zenodo.24748092)
 
 GeoImpact CI compares BASE and CANDIDATE polygon GeoJSON files and measures how
 geometry changes alter declared spatial relationships with fixed dependent
@@ -49,8 +49,10 @@ establish that source data are correct or that a real-world impact occurred.
 ## Quick start
 
 Requires Python 3.11 or later. The supported installation path is the tagged
-source release or a clean repository clone. To install v1.2.0 directly from
-its version tag:
+source release or a clean repository clone, and both need Git. Check the
+interpreter with `python --version` (or `python3 --version`) first: some systems,
+including macOS with only its bundled Python, provide an older one. To install
+v1.2.0 directly from its version tag:
 
 ```text
 python -m pip install "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@v1.2.0"
@@ -224,7 +226,18 @@ than the product contract.
 ## Citation and software license
 
 If you use GeoImpact CI in research or applied work, cite the software with
-[`CITATION.cff`](CITATION.cff). No DOI is currently assigned.
+[`CITATION.cff`](CITATION.cff). Version 1.2.0 is archived on Zenodo:
+
+- **Version DOI** (cite this to identify exactly v1.2.0):
+  [10.5281/zenodo.24748092](https://doi.org/10.5281/zenodo.24748092)
+- **Concept DOI** (all versions; resolves to the latest archived one):
+  [10.5281/zenodo.24748091](https://doi.org/10.5281/zenodo.24748091)
+
+The [verification record](docs/ZENODO_V1_2_0_VERIFICATION.md) documents how the
+archived files were compared with the `v1.2.0` tag.
+
+Contributions are described in [CONTRIBUTING.md](CONTRIBUTING.md) and
+vulnerability reporting in [SECURITY.md](SECURITY.md).
 
 GeoImpact CI software is released under the [MIT License](LICENSE). Research
 fixtures and third-party source data are not automatically covered by the

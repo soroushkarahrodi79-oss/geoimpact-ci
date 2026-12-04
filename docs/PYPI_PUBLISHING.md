@@ -1,0 +1,61 @@
+# PyPI publication readiness
+
+Status: **prepared, not published**. Checked on 2026-12-04.
+
+## Distribution audit
+
+Published files for 1.2.0 (as archived on Zenodo):
+
+| Item | Finding |
+|---|---|
+| Wheel | `geoimpact` modules, metadata and `LICENSE` only. |
+| Source distribution | Also contains `tests/*.py` without fixtures or `scripts/`; test collection fails from the archive. |
+| Third-party data | No file under `research/` in either distribution. |
+| License | MIT, declared as an SPDX expression, `LICENSE` included. |
+
+`MANIFEST.in` now leaves `tests/` out of future source distributions. The
+published 1.2.0 files are not changed.
+
+## Python versions
+
+| Version | Where it is tested |
+|---|---|
+| 3.11 | CI, Linux |
+| 3.12 | Local macOS arm64 run on 2026-12-04; **not in CI** |
+| 3.13 | CI, macOS |
+| 3.14 | CI, Windows |
+
+Each version is tested on one operating system only.
+
+## Name
+
+`https://pypi.org/pypi/geoimpact-ci/json` and the TestPyPI equivalent returned
+404. This does not guarantee that PyPI will accept the name, and a pending
+publisher does not reserve it.
+
+## Before the first publication (owner actions)
+
+1. **Choose the version.** `main` now differs from the 1.2.0 release in its
+   packaging (and in documentation), so a build from `main` must not be
+   published as 1.2.0. Either:
+   - upload the exact archived 1.2.0 wheel and source distribution by hand
+     (they match the tag, but include the incomplete test suite), or
+   - prepare 1.2.1 as a new release. Report V5 records the package version, so
+     canonical report hashes will change and must be re-qualified and recorded,
+     as was done for 1.2.0.
+2. Create a GitHub environment named `pypi` with required reviewer approval.
+3. On PyPI, add a pending Trusted Publisher: project `geoimpact-ci`, owner
+   `soroushkarahrodi79-oss`, repository `geoimpact-ci`, workflow
+   `publish-pypi.yml`, environment `pypi`.
+4. Run the **Publish to PyPI** workflow manually with the new tag.
+
+The workflow refuses `v1.2.0`: rebuilding that tag would not reproduce the
+archived bytes. A new version also needs `EXPECTED_VERSION` and the canonical
+hashes in the verification scripts updated.
+
+## Known limits of the package
+
+- Runtime dependencies are pinned exactly, which supports reproducibility but
+  can conflict with other packages. Install in a dedicated environment.
+- The README uses relative links, which will not resolve on the PyPI project
+  page.

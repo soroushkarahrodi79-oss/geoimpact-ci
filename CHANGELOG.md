@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.1 — unreleased
+
+Packaging release. No change to the CLI, YAML schema, spatial predicates,
+policy semantics or report contract (V5).
+
+- Source distributions no longer include test modules that could not run from
+  the archive.
+- Added a macOS / Python 3.13 CI job and a manual PyPI publishing workflow.
+- Added citation DOI metadata, contributing and security guidance.
+- Report JSON and Markdown hashes change only because V5 provenance records the
+  package version.
+
 ## 1.2.0 — 2026-10-06
 
 Reproducibility and provenance release for the narrow v1 contract. The CLI,

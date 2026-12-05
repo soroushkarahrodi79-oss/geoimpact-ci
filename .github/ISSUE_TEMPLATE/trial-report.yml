@@ -1,0 +1,50 @@
+name: Trial report
+description: What happened when you tried GeoImpact CI
+title: "Trial: "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Do not include personal, confidential or restricted data.
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Python version
+    validations:
+      required: true
+  - type: dropdown
+    id: reached
+    attributes:
+      label: How far did you get?
+      options:
+        - Could not install
+        - Installed, could not run the example
+        - Ran PASS and BLOCK
+        - Ran it in GitHub Actions
+        - Tried it on my own data
+    validations:
+      required: true
+  - type: textarea
+    id: difficulties
+    attributes:
+      label: Where did you hesitate or get stuck?
+    validations:
+      required: true
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: In your own words, what did the BLOCK result tell you?
+  - type: textarea
+    id: fit
+    attributes:
+      label: Would it fit a real case of yours? Why or why not?
+  - type: input
+    id: time
+    attributes:
+      label: Approximate time spent
+  - type: input
+    id: relation
+    attributes:
+      label: Your relation to this project
+      description: For example "none", "colleague of the author" or "contributor".
+    validations:
+      required: true

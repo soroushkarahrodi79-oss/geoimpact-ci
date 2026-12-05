@@ -48,15 +48,18 @@ establish that source data are correct or that a real-world impact occurred.
 
 ## Quick start
 
-Requires Python 3.11 or later. The supported installation path is the tagged
-source release or a clean repository clone, and both need Git. Check the
-interpreter with `python --version` (or `python3 --version`) first: some systems,
-including macOS with only its bundled Python, provide an older one. To install
-v1.2.1 directly from its version tag:
+Requires Python 3.11 or later. Check the interpreter with `python --version` (or
+`python3 --version`) first: some systems, including macOS with only its bundled
+Python, provide an older one. Install v1.2.1 from
+[PyPI](https://pypi.org/project/geoimpact-ci/1.2.1/):
 
 ```text
-python -m pip install "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@v1.2.1"
+python -m pip install geoimpact-ci==1.2.1
 ```
+
+New to the project? [Try it](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/blob/main/docs/TRY_IT.md)
+with a synthetic example, or use the
+[GitHub Action](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/blob/main/docs/GITHUB_ACTION.md).
 
 To work from a clean clone and run the included examples:
 
@@ -265,7 +268,7 @@ version-controlled config. For example, after checking out that repository and
 setting up Python:
 
 ```yaml
-- run: python -m pip install "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@v1.2.1"
+- run: python -m pip install geoimpact-ci==1.2.1
 - run: geoimpact analyze --config geoimpact.yml --out geoimpact-evidence
 ```
 

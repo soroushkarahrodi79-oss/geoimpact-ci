@@ -1,0 +1,23 @@
+name: Consumer pin check
+on: push
+permissions:
+  contents: read
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: pass
+        uses: soroushkarahrodi79-oss/geoimpact-ci@7bd707260b564d5e83701c877bc39ff857fd267e
+        with: {config: pass.yml, out: e/pass}
+      - id: block
+        continue-on-error: true
+        uses: soroushkarahrodi79-oss/geoimpact-ci@7bd707260b564d5e83701c877bc39ff857fd267e
+        with: {config: block.yml, out: e/block}
+      - id: error
+        continue-on-error: true
+        uses: soroushkarahrodi79-oss/geoimpact-ci@7bd707260b564d5e83701c877bc39ff857fd267e
+        with: {config: missing.yml, out: e/error}
+      - run: |
+          R="${{ steps.pass.outputs.verdict }} ${{ steps.pass.outputs.exit-code }} ${{ steps.block.outputs.verdict }} ${{ steps.block.outputs.exit-code }} ${{ steps.error.outputs.verdict }} ${{ steps.error.outputs.exit-code }}"
+          echo "$R"; test "$R" = "PASS 0 BLOCK 1 ERROR 2"; test ! -e src

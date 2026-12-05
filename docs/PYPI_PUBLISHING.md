@@ -33,6 +33,12 @@ Each version is tested on one operating system only.
 404. This does not guarantee that PyPI will accept the name, and a pending
 publisher does not reserve it.
 
+## Version decision
+
+The first PyPI publication will be **1.2.1**, not the archived 1.2.0, so that the
+published source distribution is complete and matches a build of its tag. See
+the [1.2.1 release record](RELEASE_V1_2_1.md).
+
 ## Before the first publication (owner actions)
 
 1. **Choose the version.** `main` now differs from the 1.2.0 release in its

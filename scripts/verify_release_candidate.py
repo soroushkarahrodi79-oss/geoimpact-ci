@@ -17,15 +17,15 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_VERSION = "1.2.0"
+EXPECTED_VERSION = "1.2.1"
 ARTIFACT_NAMES = (
     "report.json",
     "report.md",
     "relationship-regressions.geojson",
 )
 EXPECTED_BLOCK_HASHES = {
-    "report.json": "d09f70d2f7fa07cef3fa87f5b1fe73d932c8f9c4619487c4a0fe8c4cc1d7b8dd",
-    "report.md": "65ca9d67dd7ff59bc148fccc003354ea3201f51707f3e73ca2fd96dac208d95a",
+    "report.json": "7cfba79c55d75b8bde86fff891c02be9b4c93c3b5c0a2d7f9d96bfe09fd944f9",
+    "report.md": "7ee663a64416bc68f32f74171d00b639bc38fbfa4d818c331b36c44fae7c6826",
     "relationship-regressions.geojson": "a3557416a5a6f7c6eb5c3fa5d4b14a48864249f208981138e6d21bc542318978",
 }
 
@@ -54,7 +54,7 @@ def require_release_metadata() -> None:
         "README.md",
         "CHANGELOG.md",
         "CITATION.cff",
-        "docs/RELEASE_V1_2_0.md",
+        "docs/RELEASE_V1_2_1.md",
         "docs/ARCHITECTURE_V1.md",
         "docs/REPORT_V4_MIGRATION.md",
         "docs/REPORT_V5_MIGRATION.md",

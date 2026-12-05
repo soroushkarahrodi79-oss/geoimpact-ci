@@ -2,13 +2,9 @@ cff-version: 1.2.0
 message: "If you use GeoImpact CI in research or applied work, please cite this software."
 type: software
 title: "GeoImpact CI: deterministic spatial change evidence for GeoJSON"
-version: 1.2.0
-date-released: "2026-10-06"
-doi: 10.5281/zenodo.24748092
+version: 1.2.1
+date-released: "2026-12-05"
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.24748092
-    description: "Version DOI for GeoImpact CI 1.2.0"
   - type: doi
     value: 10.5281/zenodo.24748091
     description: "Concept DOI for all versions of GeoImpact CI"
@@ -17,5 +13,4 @@ authors:
     given-names: Soroush
     orcid: "https://orcid.org/0009-0003-8495-4601"
 license: MIT
-commit: 45237d7caaea2aa4b81359e46f1623918645078c
 repository-code: "https://github.com/soroushkarahrodi79-oss/geoimpact-ci"

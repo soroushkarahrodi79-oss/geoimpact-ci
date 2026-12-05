@@ -4,8 +4,9 @@ A composite action that installs `geoimpact-ci==1.2.1` from PyPI in an isolated
 environment and runs `geoimpact analyze`. It does not change the engine, Report
 V5 or the CLI.
 
-No release tag contains the action yet. Pin it by the full commit SHA of a
-reviewed commit on `main`. A copyable workflow and a synthetic example are in
+No release tag contains the action yet, including `v1.2.1`. Pin it by full
+commit SHA; `7bd707260b564d5e83701c877bc39ff857fd267e` is the commit on `main`
+that added it. A copyable workflow and a synthetic example are in
 [`examples/quickstart`](../examples/quickstart/).
 
 ## Inputs and outputs
@@ -27,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: soroushkarahrodi79-oss/geoimpact-ci@<full-commit-sha>
+      - uses: soroushkarahrodi79-oss/geoimpact-ci@7bd707260b564d5e83701c877bc39ff857fd267e
         id: geoimpact
         with:
           config: geoimpact.yml

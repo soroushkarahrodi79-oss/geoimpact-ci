@@ -48,15 +48,18 @@ establish that source data are correct or that a real-world impact occurred.
 
 ## Quick start
 
-Requires Python 3.11 or later. The supported installation path is the tagged
-source release or a clean repository clone, and both need Git. Check the
-interpreter with `python --version` (or `python3 --version`) first: some systems,
-including macOS with only its bundled Python, provide an older one. To install
-v1.2.1 directly from its version tag:
+Requires Python 3.11 or later. Check the interpreter with `python --version` (or
+`python3 --version`) first: some systems, including macOS with only its bundled
+Python, provide an older one. Install v1.2.1 from
+[PyPI](https://pypi.org/project/geoimpact-ci/1.2.1/):
 
 ```text
-python -m pip install "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@v1.2.1"
+python -m pip install geoimpact-ci==1.2.1
 ```
+
+New to the project? [Try it](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/blob/main/docs/TRY_IT.md)
+with a synthetic example, or use the
+[GitHub Action](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/blob/main/docs/GITHUB_ACTION.md).
 
 To work from a clean clone and run the included examples:
 
@@ -260,15 +263,16 @@ qualifies wheel and source-distribution installs on Linux/Python 3.11 and
 Windows/Python 3.14.
 
 An adopting repository can run the same installed CLI from its own workflow by
-installing a tagged source release and invoking `geoimpact analyze` with its
+installing the released package and invoking `geoimpact analyze` with its
 version-controlled config. For example, after checking out that repository and
 setting up Python:
 
 ```yaml
-- run: python -m pip install "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@v1.2.1"
+- run: python -m pip install geoimpact-ci==1.2.1
 - run: geoimpact analyze --config geoimpact.yml --out geoimpact-evidence
 ```
 
 The command's exit code makes BLOCK and ERROR fail the job; the three output
-files are written to the requested directory. GeoImpact does not currently
-provide a reusable GitHub Action or a package-registry release.
+files are written to the requested directory. A composite
+[GitHub Action](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/blob/main/docs/GITHUB_ACTION.md)
+wraps the same command and reports the verdict as a step output.

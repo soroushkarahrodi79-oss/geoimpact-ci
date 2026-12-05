@@ -1,6 +1,16 @@
 # PyPI publication readiness
 
-Status: **prepared, not published**. Checked on 2026-12-04.
+Status: **1.2.1 published** on 2026-12-05
+([project page](https://pypi.org/project/geoimpact-ci/1.2.1/)), through the
+Trusted Publishing workflow. SHA-256 reported by PyPI:
+
+| File | SHA-256 |
+|---|---|
+| `geoimpact_ci-1.2.1-py3-none-any.whl` | `f2a8369838f8857306df9e9ca3034529736ed4409b0d5a2acb412c43459b04e0` |
+| `geoimpact_ci-1.2.1.tar.gz` | `3fe94b9f61b798417cd76382210cf96166a065358afaceee6aa504d1f47a727b` |
+
+The rest of this page is the preparation record of 2026-12-04, before
+publication.
 
 ## Distribution audit
 

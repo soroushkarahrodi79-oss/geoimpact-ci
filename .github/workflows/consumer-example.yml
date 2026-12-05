@@ -1,0 +1,27 @@
+# Copy to .github/workflows/geoimpact.yml and edit the marked line.
+name: GeoImpact
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  geoimpact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: geoimpact
+        # Commit on main that added the action. No release tag contains it yet.
+        uses: soroushkarahrodi79-oss/geoimpact-ci@7bd707260b564d5e83701c877bc39ff857fd267e
+        with:
+          # Edit: path to your configuration.
+          config: block.yml
+      # Runs after PASS and BLOCK. ERROR writes no report, so it is skipped.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.geoimpact.outputs.report-directory != '' }}
+        with:
+          name: geoimpact-evidence
+          path: ${{ steps.geoimpact.outputs.report-directory }}
+          if-no-files-found: error

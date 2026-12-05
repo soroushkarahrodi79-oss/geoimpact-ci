@@ -1,0 +1,31 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "facility_id": "library"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.705,
+          40.415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "facility_id": "clinic"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.693,
+          40.415
+        ]
+      }
+    }
+  ]
+}

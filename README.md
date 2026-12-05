@@ -263,7 +263,7 @@ qualifies wheel and source-distribution installs on Linux/Python 3.11 and
 Windows/Python 3.14.
 
 An adopting repository can run the same installed CLI from its own workflow by
-installing a tagged source release and invoking `geoimpact analyze` with its
+installing the released package and invoking `geoimpact analyze` with its
 version-controlled config. For example, after checking out that repository and
 setting up Python:
 
@@ -273,5 +273,6 @@ setting up Python:
 ```
 
 The command's exit code makes BLOCK and ERROR fail the job; the three output
-files are written to the requested directory. GeoImpact does not currently
-provide a reusable GitHub Action or a package-registry release.
+files are written to the requested directory. A composite
+[GitHub Action](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/blob/main/docs/GITHUB_ACTION.md)
+wraps the same command and reports the verdict as a step output.

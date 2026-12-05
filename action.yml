@@ -1,0 +1,61 @@
+name: GeoImpact CI
+description: Compare BASE and CANDIDATE polygons and gate on spatial relationship regressions.
+
+inputs:
+  config:
+    description: Path to the geoimpact.yml file, relative to the workspace.
+    required: true
+  out:
+    description: Directory that receives the three report files.
+    required: false
+    default: geoimpact-evidence
+  python-version:
+    description: Python used for the isolated GeoImpact environment.
+    required: false
+    default: "3.11"
+
+outputs:
+  verdict:
+    description: PASS, BLOCK or ERROR.
+    value: ${{ steps.analyze.outputs.verdict || 'ERROR' }}
+  exit-code:
+    description: 0 (PASS), 1 (BLOCK) or 2 (ERROR).
+    value: ${{ steps.analyze.outputs.exit-code || '2' }}
+  report-directory:
+    description: Directory with the reports; empty on ERROR.
+    value: ${{ steps.analyze.outputs.report-directory }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      id: python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      with:
+        python-version: ${{ inputs.python-version }}
+        update-environment: false
+
+    # The engine version is fixed here, whatever ref of the action is used.
+    # -I keeps files in the consumer repository from shadowing venv or pip.
+    - name: Install GeoImpact CI 1.2.1
+      id: install
+      shell: bash
+      env:
+        BASE_PYTHON: ${{ steps.python.outputs.python-path }}
+      run: |
+        environment="$(mktemp -d "$RUNNER_TEMP/geoimpact.XXXXXX")"
+        "$BASE_PYTHON" -I -m venv "$environment"
+        python="$environment/bin/python"
+        [ "$RUNNER_OS" = "Windows" ] && python="$environment/Scripts/python.exe"
+        "$python" -I -m pip install --isolated --disable-pip-version-check --quiet \
+          --only-binary :all: geoimpact-ci==1.2.1
+        echo "python=$python" >> "$GITHUB_OUTPUT"
+
+    - name: Analyze
+      id: analyze
+      shell: bash
+      env:
+        GEOIMPACT_PYTHON: ${{ steps.install.outputs.python }}
+        GEOIMPACT_CONFIG: ${{ inputs.config }}
+        GEOIMPACT_OUT: ${{ inputs.out }}
+      run: '"$GEOIMPACT_PYTHON" -I "$GITHUB_ACTION_PATH/action/run.py"'

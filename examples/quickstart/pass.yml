@@ -1,0 +1,22 @@
+# Synthetic example. The geometries and names are invented.
+version: 1
+
+analysis:
+  crs: EPSG:25830
+
+primary:
+  dataset: zones
+  base: base.geojson
+  candidate: candidate-pass.geojson
+  id_field: zone_id
+
+dependencies:
+  - dataset: facilities
+    path: facilities.geojson
+    id_field: facility_id
+    predicate: within
+
+policy:
+  max_relationship_regressions:
+    threshold: 0
+    severity: block

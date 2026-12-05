@@ -1,0 +1,126 @@
+name: GeoImpact action self-test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # The consumer project holds only the synthetic example. The action is checked
+  # out in its own directory, so no engine source sits in the working directory.
+  consumer:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: _geoimpact
+          persist-credentials: false
+
+      - name: Create the consumer project
+        shell: bash
+        run: |
+          cp -r _geoimpact/examples/quickstart/. .
+          printf 'raise SystemExit("shadowed")\n' > venv.py
+          printf 'raise SystemExit("shadowed")\n' > pip.py
+
+      - name: PASS
+        id: pass
+        uses: ./_geoimpact
+        with:
+          config: pass.yml
+          out: evidence/pass
+
+      - name: BLOCK
+        id: block
+        continue-on-error: true
+        uses: ./_geoimpact
+        with:
+          config: block.yml
+          out: evidence/block
+
+      - name: ERROR (missing configuration)
+        id: error
+        continue-on-error: true
+        uses: ./_geoimpact
+        with:
+          config: does-not-exist.yml
+          out: evidence/error
+
+      - name: ERROR (installation fails on an unsupported Python)
+        id: install-error
+        continue-on-error: true
+        uses: ./_geoimpact
+        with:
+          config: pass.yml
+          out: evidence/install-error
+          python-version: "3.10"
+
+      - name: Check outcomes, outputs and evidence
+        shell: bash
+        env:
+          RESULTS: >-
+            ${{ steps.pass.outcome }} ${{ steps.pass.outputs.verdict }} ${{ steps.pass.outputs.exit-code }}
+            ${{ steps.block.outcome }} ${{ steps.block.outputs.verdict }} ${{ steps.block.outputs.exit-code }}
+            ${{ steps.error.outcome }} ${{ steps.error.outputs.verdict }} ${{ steps.error.outputs.exit-code }}
+            ${{ steps.install-error.outcome }} ${{ steps.install-error.outputs.verdict }} ${{ steps.install-error.outputs.exit-code }}
+          DIRECTORIES: >-
+            [${{ steps.pass.outputs.report-directory }}]
+            [${{ steps.block.outputs.report-directory }}]
+            [${{ steps.error.outputs.report-directory }}]
+            [${{ steps.install-error.outputs.report-directory }}]
+        run: |
+          echo "$RESULTS"
+          echo "$DIRECTORIES"
+          test "$RESULTS" = "success PASS 0 failure BLOCK 1 failure ERROR 2 failure ERROR 2"
+          test "$DIRECTORIES" = "[evidence/pass] [evidence/block] [] []"
+          for verdict in pass block; do
+            for file in report.json report.md relationship-regressions.geojson; do
+              test -s "evidence/$verdict/$file"
+            done
+          done
+          test ! -e evidence/error
+          test ! -e evidence/install-error
+
+      - name: Upload BLOCK evidence
+        if: ${{ !cancelled() && steps.block.outputs.report-directory != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: block-evidence-${{ matrix.runner }}
+          path: ${{ steps.block.outputs.report-directory }}
+          if-no-files-found: error
+
+  canonical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Canonical synthetic BLOCK
+        id: block
+        continue-on-error: true
+        uses: ./
+        with:
+          config: tests/fixtures/geoimpact.yml
+          out: action-output
+
+      - name: Check canonical 1.2.1 hashes
+        shell: bash
+        env:
+          VERDICT: ${{ steps.block.outputs.verdict }}
+        run: |
+          test "$VERDICT" = "BLOCK"
+          sha256sum --check <<'SUMS'
+          7cfba79c55d75b8bde86fff891c02be9b4c93c3b5c0a2d7f9d96bfe09fd944f9  action-output/report.json
+          7ee663a64416bc68f32f74171d00b639bc38fbfa4d818c331b36c44fae7c6826  action-output/report.md
+          a3557416a5a6f7c6eb5c3fa5d4b14a48864249f208981138e6d21bc542318978  action-output/relationship-regressions.geojson
+          SUMS

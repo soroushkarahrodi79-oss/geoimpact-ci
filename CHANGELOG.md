@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.1 — unreleased
+## 1.2.1 — 2026-12-05
 
 Packaging release. No change to the CLI, YAML schema, spatial predicates,
 policy semantics or report contract (V5).

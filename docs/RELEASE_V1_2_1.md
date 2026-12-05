@@ -1,7 +1,7 @@
-# GeoImpact CI v1.2.1 — release candidate record
+# GeoImpact CI v1.2.1 — release record
 
-Status: **candidate, not released**. No tag, GitHub release, PyPI upload or DOI
-exists for 1.2.1.
+Release date: 2026-12-05, approved by the owner. Tag `v1.2.1`. No version DOI
+exists for 1.2.1 yet.
 
 ## Why
 
@@ -12,9 +12,9 @@ the first PyPI publication.
 ## Canonical hashes
 
 Compared on macOS arm64, Python 3.12, by running tag `v1.2.0` and this
-candidate on the same inputs. In `report.json` and `report.md` the only changed
+release source on the same inputs. In `report.json` and `report.md` the only changed
 line is the recorded GeoImpact CI version. Linux, Windows and macOS CI must
-confirm these values before release.
+confirm these values.
 
 | Case | report.json | report.md | relationship GeoJSON (unchanged) |
 |---|---|---|---|
@@ -24,9 +24,9 @@ confirm these values before release.
 
 The 1.2.0 values remain recorded in the [1.2.0 release record](RELEASE_V1_2_0.md).
 
-## Release steps (each needs owner approval)
+## Release steps
 
-1. Merge this change only when ready to release.
+1. Merge the release change.
 2. Create tag and GitHub release `v1.2.1`.
 3. Configure the `pypi` environment and Trusted Publisher, then run the publish
    workflow ([PyPI notes](PYPI_PUBLISHING.md)).

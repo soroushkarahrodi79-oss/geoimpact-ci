@@ -3,6 +3,7 @@ message: "If you use GeoImpact CI in research or applied work, please cite this 
 type: software
 title: "GeoImpact CI: deterministic spatial change evidence for GeoJSON"
 version: 1.2.1
+date-released: "2026-12-05"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24748091

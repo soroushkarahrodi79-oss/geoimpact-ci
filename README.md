@@ -2,7 +2,7 @@
 
 **Know the spatial blast radius before you merge.**
 
-**Current stable release:** [v1.2.0 — reproducible provenance](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/releases/tag/v1.2.0) · Report V5 · MIT · [DOI 10.5281/zenodo.24748092](https://doi.org/10.5281/zenodo.24748092)
+**Current stable release:** [v1.2.1 — packaging release](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/releases/tag/v1.2.1) · Report V5 · MIT · [DOI (all versions) 10.5281/zenodo.24748091](https://doi.org/10.5281/zenodo.24748091)
 
 GeoImpact CI compares BASE and CANDIDATE polygon GeoJSON files and measures how
 geometry changes alter declared spatial relationships with fixed dependent
@@ -52,10 +52,10 @@ Requires Python 3.11 or later. The supported installation path is the tagged
 source release or a clean repository clone, and both need Git. Check the
 interpreter with `python --version` (or `python3 --version`) first: some systems,
 including macOS with only its bundled Python, provide an older one. To install
-v1.2.0 directly from its version tag:
+v1.2.1 directly from its version tag:
 
 ```text
-python -m pip install "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@v1.2.0"
+python -m pip install "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@v1.2.1"
 ```
 
 To work from a clean clone and run the included examples:
@@ -63,7 +63,7 @@ To work from a clean clone and run the included examples:
 ```powershell
 git clone https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git
 cd geoimpact-ci
-git checkout v1.2.0
+git checkout v1.2.1
 python -m venv .venv
 ```
 
@@ -81,9 +81,9 @@ The fixture intentionally BLOCKs (exit code 1). A PASS fixture is available at
 For an editable development install with the test suite, use
 `python -m pip install -e ".[test]"`. To build wheel and source distributions,
 install the `build` frontend and run `python -m build`; the archives are written
-to `dist/`. For v1.2.0, install the wheel with
-`python -m pip install dist/geoimpact_ci-1.2.0-py3-none-any.whl` or the source
-archive with `python -m pip install dist/geoimpact_ci-1.2.0.tar.gz`. The
+to `dist/`. For v1.2.1, install the wheel with
+`python -m pip install dist/geoimpact_ci-1.2.1-py3-none-any.whl` or the source
+archive with `python -m pip install dist/geoimpact_ci-1.2.1.tar.gz`. The
 repository's `scripts/verify_release_candidate.py` qualifies both archives in
 fresh environments.
 
@@ -226,9 +226,10 @@ than the product contract.
 ## Citation and software license
 
 If you use GeoImpact CI in research or applied work, cite the software with
-[`CITATION.cff`](CITATION.cff). Version 1.2.0 is archived on Zenodo:
+[`CITATION.cff`](CITATION.cff). Version 1.2.0 is archived on Zenodo; version 1.2.1,
+a packaging release, has no version DOI yet:
 
-- **Version DOI** (cite this to identify exactly v1.2.0):
+- **Version DOI of 1.2.0** (cite this to identify exactly v1.2.0):
   [10.5281/zenodo.24748092](https://doi.org/10.5281/zenodo.24748092)
 - **Concept DOI** (all versions; resolves to the latest archived one):
   [10.5281/zenodo.24748091](https://doi.org/10.5281/zenodo.24748091)
@@ -264,7 +265,7 @@ version-controlled config. For example, after checking out that repository and
 setting up Python:
 
 ```yaml
-- run: python -m pip install "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@v1.2.0"
+- run: python -m pip install "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@v1.2.1"
 - run: geoimpact analyze --config geoimpact.yml --out geoimpact-evidence
 ```
 

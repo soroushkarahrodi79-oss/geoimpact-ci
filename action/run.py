@@ -44,8 +44,11 @@ def main() -> int:
     config = os.environ["GEOIMPACT_CONFIG"]
     out = os.environ["GEOIMPACT_OUT"]
     try:
+        # A line break would let the value write extra step outputs.
+        if "\n" in out or "\r" in out:
+            raise ValueError("'out' must be a single line")
         verdict, code = run(config, out)
-    except OSError as error:
+    except (OSError, ValueError) as error:
         print(f"GeoImpact action error: {error}", file=sys.stderr)
         verdict, code = "ERROR", 2
     outputs = os.environ.get("GITHUB_OUTPUT")

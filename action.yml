@@ -17,10 +17,10 @@ inputs:
 outputs:
   verdict:
     description: PASS, BLOCK or ERROR.
-    value: ${{ steps.analyze.outputs.verdict }}
+    value: ${{ steps.analyze.outputs.verdict || 'ERROR' }}
   exit-code:
     description: 0 (PASS), 1 (BLOCK) or 2 (ERROR).
-    value: ${{ steps.analyze.outputs.exit-code }}
+    value: ${{ steps.analyze.outputs.exit-code || '2' }}
   report-directory:
     description: Directory with the reports; empty on ERROR.
     value: ${{ steps.analyze.outputs.report-directory }}
@@ -30,24 +30,25 @@ runs:
   steps:
     - name: Set up Python
       id: python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       with:
         python-version: ${{ inputs.python-version }}
         update-environment: false
 
-    # The engine is the released v1.2.0 commit, whatever ref of the action is used.
-    - name: Install GeoImpact CI 1.2.0
+    # The engine version is fixed here, whatever ref of the action is used.
+    # -I keeps files in the consumer repository from shadowing venv or pip.
+    - name: Install GeoImpact CI 1.2.1
       id: install
       shell: bash
       env:
         BASE_PYTHON: ${{ steps.python.outputs.python-path }}
       run: |
         environment="$(mktemp -d "$RUNNER_TEMP/geoimpact.XXXXXX")"
-        "$BASE_PYTHON" -m venv "$environment"
+        "$BASE_PYTHON" -I -m venv "$environment"
         python="$environment/bin/python"
         [ "$RUNNER_OS" = "Windows" ] && python="$environment/Scripts/python.exe"
-        "$python" -m pip install --disable-pip-version-check --quiet \
-          "git+https://github.com/soroushkarahrodi79-oss/geoimpact-ci.git@45237d7caaea2aa4b81359e46f1623918645078c"
+        "$python" -I -m pip install --isolated --disable-pip-version-check --quiet \
+          --only-binary :all: geoimpact-ci==1.2.1
         echo "python=$python" >> "$GITHUB_OUTPUT"
 
     - name: Analyze

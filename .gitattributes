@@ -14,3 +14,4 @@ scripts/verify_gate8_case.py text eol=lf
 docs/GATE_8_CASE_SELECTION.md text eol=lf
 docs/GATE_8_SOURCE_REGISTER.md text eol=lf
 docs/GATE_8_REAL_WORLD_GENERALIZATION.md text eol=lf
+examples/quickstart/* text eol=lf

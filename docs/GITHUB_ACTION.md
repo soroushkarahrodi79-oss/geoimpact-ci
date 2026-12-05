@@ -1,11 +1,22 @@
 # Reusable GitHub Action
 
-A composite action that installs the released GeoImpact CI 1.2.0 commit in an
-isolated environment and runs `geoimpact analyze`. It does not change the
-engine, Report V5 or the CLI.
+A composite action that installs `geoimpact-ci==1.2.1` from PyPI in an isolated
+environment and runs `geoimpact analyze`. It does not change the engine, Report
+V5 or the CLI.
 
 No release tag contains the action yet. Pin it by the full commit SHA of a
-reviewed commit on `main`.
+reviewed commit on `main`. A copyable workflow and a synthetic example are in
+[`examples/quickstart`](../examples/quickstart/).
+
+## Inputs and outputs
+
+| Input | Default | Meaning |
+|---|---|---|
+| `config` | required | configuration path, relative to the workspace |
+| `out` | `geoimpact-evidence` | report directory, a single line |
+| `python-version` | `3.11` | interpreter for the isolated environment |
+
+Outputs: `verdict`, `exit-code`, `report-directory`.
 
 ```yaml
 permissions:
@@ -21,7 +32,7 @@ jobs:
         with:
           config: geoimpact.yml
       - uses: actions/upload-artifact@v7
-        if: always() && steps.geoimpact.outputs.report-directory != ''
+        if: ${{ !cancelled() && steps.geoimpact.outputs.report-directory != '' }}
         with:
           name: geoimpact-evidence
           path: ${{ steps.geoimpact.outputs.report-directory }}
@@ -34,13 +45,22 @@ jobs:
 | ERROR | 2 | failure | not written |
 
 GitHub shows BLOCK and ERROR as failed steps, so read the `verdict` output to
-tell them apart. On ERROR, files already in the output directory are left
-untouched and `report-directory` is empty. A failure while installing the
-engine stops the step before any verdict output exists.
+tell them apart. A failed Python setup or installation also reports ERROR and 2.
+On ERROR, files already in the output directory are left untouched and
+`report-directory` is empty. `exit-code` is the GeoImpact outcome; GitHub does
+not expose the step's process exit code to later steps.
 
-A complete synthetic example is in
-[the self-test workflow](../.github/workflows/action-selftest.yml), using the
-files in `tests/fixtures/`.
+## Reproducibility and security
 
-Self-tested on GitHub-hosted Ubuntu and Windows runners. The action needs
-network access to GitHub and PyPI.
+- The action needs only `contents: read` for your checkout and uses no secrets
+  or token.
+- The engine version and its three direct dependencies are pinned. Transitive
+  dependencies (such as NumPy) are resolved by pip at run time and are not
+  hash-locked.
+- Installation accepts wheels only and ignores pip environment settings, so a
+  private package mirror configured through them is not used.
+- Configurations may name absolute paths. Review untrusted configurations
+  before running them (see [SECURITY.md](../SECURITY.md)).
+
+Self-tested on GitHub-hosted Ubuntu, Windows and macOS runners. Self-hosted
+runners are untested. The action needs network access to GitHub and PyPI.

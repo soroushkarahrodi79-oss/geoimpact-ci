@@ -34,3 +34,14 @@ def test_crash_with_exit_one_is_not_reported_as_block(tmp_path, monkeypatch):
         lambda *args, **kwargs: subprocess.CompletedProcess(args, 1),
     )
     assert action.run("unused.yml", str(tmp_path)) == ("ERROR", 2)
+
+
+def test_multiline_output_directory_cannot_inject_step_outputs(tmp_path, monkeypatch):
+    outputs = tmp_path / "outputs"
+    monkeypatch.setenv("GEOIMPACT_CONFIG", "unused.yml")
+    monkeypatch.setenv("GEOIMPACT_OUT", "x\nverdict=PASS")
+    monkeypatch.setenv("GITHUB_OUTPUT", str(outputs))
+    assert action.main() == 2
+    assert outputs.read_text(encoding="utf-8") == (
+        "verdict=ERROR\nexit-code=2\nreport-directory=\n"
+    )

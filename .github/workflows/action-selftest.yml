@@ -11,59 +11,116 @@ permissions:
   contents: read
 
 jobs:
-  action:
+  # The consumer project holds only the synthetic example. The action is checked
+  # out in its own directory, so no engine source sits in the working directory.
+  consumer:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-latest, windows-latest]
+        runner: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
-
-      - name: Synthetic PASS
-        id: pass
-        uses: ./
         with:
-          config: tests/fixtures/geoimpact-pass.yml
-          out: action-output/pass
+          path: _geoimpact
+          persist-credentials: false
 
-      - name: Synthetic BLOCK
+      - name: Create the consumer project
+        shell: bash
+        run: |
+          cp -r _geoimpact/examples/quickstart/. .
+          printf 'raise SystemExit("shadowed")\n' > venv.py
+          printf 'raise SystemExit("shadowed")\n' > pip.py
+
+      - name: PASS
+        id: pass
+        uses: ./_geoimpact
+        with:
+          config: pass.yml
+          out: evidence/pass
+
+      - name: BLOCK
         id: block
         continue-on-error: true
-        uses: ./
+        uses: ./_geoimpact
         with:
-          config: tests/fixtures/geoimpact.yml
-          out: action-output/block
+          config: block.yml
+          out: evidence/block
 
-      - name: Missing config (ERROR)
+      - name: ERROR (missing configuration)
         id: error
         continue-on-error: true
-        uses: ./
+        uses: ./_geoimpact
         with:
-          config: tests/fixtures/does-not-exist.yml
-          out: action-output/error
+          config: does-not-exist.yml
+          out: evidence/error
 
-      - name: Check outcomes and canonical BLOCK hashes
+      - name: ERROR (installation fails on an unsupported Python)
+        id: install-error
+        continue-on-error: true
+        uses: ./_geoimpact
+        with:
+          config: pass.yml
+          out: evidence/install-error
+          python-version: "3.10"
+
+      - name: Check outcomes, outputs and evidence
         shell: bash
         env:
           RESULTS: >-
             ${{ steps.pass.outcome }} ${{ steps.pass.outputs.verdict }} ${{ steps.pass.outputs.exit-code }}
             ${{ steps.block.outcome }} ${{ steps.block.outputs.verdict }} ${{ steps.block.outputs.exit-code }}
             ${{ steps.error.outcome }} ${{ steps.error.outputs.verdict }} ${{ steps.error.outputs.exit-code }}
+            ${{ steps.install-error.outcome }} ${{ steps.install-error.outputs.verdict }} ${{ steps.install-error.outputs.exit-code }}
+          DIRECTORIES: >-
+            [${{ steps.pass.outputs.report-directory }}]
+            [${{ steps.block.outputs.report-directory }}]
+            [${{ steps.error.outputs.report-directory }}]
+            [${{ steps.install-error.outputs.report-directory }}]
         run: |
           echo "$RESULTS"
-          test "$RESULTS" = "success PASS 0 failure BLOCK 1 failure ERROR 2"
-          python - <<'PY'
-          import hashlib
-          from pathlib import Path
+          echo "$DIRECTORIES"
+          test "$RESULTS" = "success PASS 0 failure BLOCK 1 failure ERROR 2 failure ERROR 2"
+          test "$DIRECTORIES" = "[evidence/pass] [evidence/block] [] []"
+          for verdict in pass block; do
+            for file in report.json report.md relationship-regressions.geojson; do
+              test -s "evidence/$verdict/$file"
+            done
+          done
+          test ! -e evidence/error
+          test ! -e evidence/install-error
 
-          expected = {
-              "report.json": "d09f70d2f7fa07cef3fa87f5b1fe73d932c8f9c4619487c4a0fe8c4cc1d7b8dd",
-              "report.md": "65ca9d67dd7ff59bc148fccc003354ea3201f51707f3e73ca2fd96dac208d95a",
-              "relationship-regressions.geojson": "a3557416a5a6f7c6eb5c3fa5d4b14a48864249f208981138e6d21bc542318978",
-          }
-          for name, digest in expected.items():
-              data = Path("action-output/block", name).read_bytes()
-              assert hashlib.sha256(data).hexdigest() == digest, name
-          print("canonical hashes match")
-          PY
+      - name: Upload BLOCK evidence
+        if: ${{ !cancelled() && steps.block.outputs.report-directory != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: block-evidence-${{ matrix.runner }}
+          path: ${{ steps.block.outputs.report-directory }}
+          if-no-files-found: error
+
+  canonical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Canonical synthetic BLOCK
+        id: block
+        continue-on-error: true
+        uses: ./
+        with:
+          config: tests/fixtures/geoimpact.yml
+          out: action-output
+
+      - name: Check canonical 1.2.1 hashes
+        shell: bash
+        env:
+          VERDICT: ${{ steps.block.outputs.verdict }}
+        run: |
+          test "$VERDICT" = "BLOCK"
+          sha256sum --check <<'SUMS'
+          7cfba79c55d75b8bde86fff891c02be9b4c93c3b5c0a2d7f9d96bfe09fd944f9  action-output/report.json
+          7ee663a64416bc68f32f74171d00b639bc38fbfa4d818c331b36c44fae7c6826  action-output/report.md
+          a3557416a5a6f7c6eb5c3fa5d4b14a48864249f208981138e6d21bc542318978  action-output/relationship-regressions.geojson
+          SUMS

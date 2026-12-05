@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "zone-a"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -3.71,
+              40.41
+            ],
+            [
+              -3.698,
+              40.41
+            ],
+            [
+              -3.698,
+              40.42
+            ],
+            [
+              -3.71,
+              40.42
+            ],
+            [
+              -3.71,
+              40.41
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

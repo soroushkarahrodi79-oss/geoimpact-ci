@@ -49,10 +49,9 @@ analysis did not run (for example, a wrong path), so there is no verdict.
 ## 4. Run it on pull requests (optional)
 
 In a test repository of your own, copy the files of `examples/quickstart` to the
-root, and `github-workflow.yml` to `.github/workflows/geoimpact.yml`. Replace
-`<full-commit-sha>` with the full SHA of the
-[latest commit on `main`](https://github.com/soroushkarahrodi79-oss/geoimpact-ci/commits/main),
-set `config: block.yml`, and open a pull request. The job should fail with the
+root, and `github-workflow.yml` to `.github/workflows/geoimpact.yml`. It already
+pins a commit that contains the action. Set `config: block.yml` and open a pull
+request. The job should fail with the
 verdict BLOCK and keep the reports as an artifact. Details:
 [GitHub Action](GITHUB_ACTION.md).
 

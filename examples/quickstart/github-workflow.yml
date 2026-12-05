@@ -1,4 +1,4 @@
-# Copy to .github/workflows/geoimpact.yml and edit the two marked lines.
+# Copy to .github/workflows/geoimpact.yml and edit the marked line.
 name: GeoImpact
 
 on:
@@ -13,8 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: geoimpact
-        # Edit: replace with the full SHA of a reviewed commit on main.
-        uses: soroushkarahrodi79-oss/geoimpact-ci@<full-commit-sha>
+        # Commit on main that added the action. No release tag contains it yet.
+        uses: soroushkarahrodi79-oss/geoimpact-ci@7bd707260b564d5e83701c877bc39ff857fd267e
         with:
           # Edit: path to your configuration.
           config: geoimpact.yml
